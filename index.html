@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Income Expense Calculator</title>
+  <meta name="description" content="Track your income and expenses, see your balance, and filter your entries." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>💰 Income Expense Calculator</h1>
+    <p>Keep track of where your money comes from and where it goes.</p>
+  </header>
+
+  <main class="container">
+    <!-- Summary: total income, total expenses, net balance -->
+    <section class="summary" aria-label="Summary">
+      <div class="card card--balance">
+        <span class="card__label">Net Balance</span>
+        <span class="card__value" id="balance">₹0.00</span>
+      </div>
+      <div class="card card--income">
+        <span class="card__label">Total Income</span>
+        <span class="card__value" id="total-income">₹0.00</span>
+      </div>
+      <div class="card card--expense">
+        <span class="card__label">Total Expenses</span>
+        <span class="card__value" id="total-expense">₹0.00</span>
+      </div>
+    </section>
+
+    <div class="layout">
+      <!-- Form to add or edit an entry -->
+      <section class="panel" aria-labelledby="form-title">
+        <h2 id="form-title">Add a new entry</h2>
+        <form id="entry-form" novalidate>
+          <div class="field">
+            <label for="description">Description</label>
+            <input type="text" id="description" placeholder="e.g. Salary, Groceries" maxlength="60" autocomplete="off" />
+            <small class="error" id="description-error"></small>
+          </div>
+
+          <div class="field">
+            <label for="amount">Amount (₹)</label>
+            <input type="number" id="amount" placeholder="e.g. 2500" min="0.01" step="0.01" inputmode="decimal" />
+            <small class="error" id="amount-error"></small>
+          </div>
+
+          <fieldset class="field">
+            <legend>Type</legend>
+            <div class="toggle">
+              <label class="toggle__option toggle__option--income">
+                <input type="radio" name="type" value="income" checked />
+                <span>Income</span>
+              </label>
+              <label class="toggle__option toggle__option--expense">
+                <input type="radio" name="type" value="expense" />
+                <span>Expense</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="actions">
+            <button type="submit" class="btn btn--primary" id="submit-btn">Add Entry</button>
+            <button type="button" class="btn btn--ghost" id="reset-btn">Reset</button>
+          </div>
+          <button type="button" class="btn btn--link hidden" id="cancel-edit-btn">Cancel editing</button>
+        </form>
+      </section>
+
+      <!-- Filters and the list of entries -->
+      <section class="panel" aria-labelledby="list-title">
+        <div class="list-header">
+          <h2 id="list-title">Entries</h2>
+          <div class="filters" role="radiogroup" aria-label="Filter entries">
+            <label class="filter"><input type="radio" name="filter" value="all" checked /><span>All</span></label>
+            <label class="filter"><input type="radio" name="filter" value="income" /><span>Income</span></label>
+            <label class="filter"><input type="radio" name="filter" value="expense" /><span>Expense</span></label>
+          </div>
+        </div>
+
+        <ul class="entries" id="entry-list" aria-live="polite"></ul>
+        <p class="empty" id="empty-message">No entries yet. Add your first one!</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="app-footer">Your entries are saved in this browser.</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
